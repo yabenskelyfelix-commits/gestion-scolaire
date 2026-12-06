@@ -28,7 +28,7 @@ export default function PageReleve() {
     return (
       <>
         <Message type="erreur">{erreur}</Message>
-        <Link href="/eleves" className="mt-4 inline-block text-indigo-800 underline">Retour à la liste des élèves</Link>
+        <Link href="/eleves" className="mt-4 inline-block text-blue-800 underline">Retour à la liste des élèves</Link>
       </>
     );
   }
@@ -69,7 +69,7 @@ export default function PageReleve() {
         {notes.length === 0 ? (
           <p className="text-slate-700">
             Aucune note pour cet élève.{" "}
-            <Link href="/notes" className="text-indigo-800 underline">Saisir une note</Link>
+            <Link href="/notes" className="text-blue-800 underline">Saisir une note</Link>
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -104,9 +104,9 @@ export default function PageReleve() {
           </div>
         )}
 
-        <p className="mt-4 rounded-md bg-indigo-50 p-4 text-lg">
+        <p className="mt-4 rounded-md bg-blue-50 p-4 text-lg">
           Moyenne générale pondérée :{" "}
-          <strong className="text-indigo-900">
+          <strong className="text-blue-900">
             {moyenne_ponderee === null ? "aucune note" : `${Number(moyenne_ponderee).toFixed(2)} / 100`}
           </strong>
         </p>

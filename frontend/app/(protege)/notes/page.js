@@ -203,7 +203,7 @@ export default function PageNotes() {
             </Champ>
           </div>
           {filtreEleve && (
-            <Link href={`/eleves/${filtreEleve}`} className="mb-6 text-indigo-800 underline">
+            <Link href={`/eleves/${filtreEleve}`} className="mb-6 text-blue-800 underline">
               Voir le relevé de cet élève
             </Link>
           )}

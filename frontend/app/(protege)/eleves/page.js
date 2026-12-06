@@ -230,7 +230,7 @@ export default function PageEleves() {
                   <tr key={eleve.id} className="border-b border-slate-200">
                     <td className="py-2 pr-2 sm:pr-4">{eleve.matricule}</td>
                     <td className="py-2 pr-2 sm:pr-4">
-                      <Link href={`/eleves/${eleve.id}`} className="font-medium text-indigo-800 underline hover:text-indigo-950">
+                      <Link href={`/eleves/${eleve.id}`} className="font-medium text-blue-800 underline hover:text-blue-950">
                         {eleve.prenom} {eleve.nom}
                       </Link>
                     </td>

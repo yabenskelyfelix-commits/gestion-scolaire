@@ -3,7 +3,7 @@
 export default function Champ({ id, label, erreur, children, ...proprietes }) {
   const idErreur = `${id}-erreur`;
   const classes =
-    "w-full rounded-md border px-3 py-2 focus:outline-2 focus:outline-indigo-600 " +
+    "w-full rounded-md border px-3 py-2 focus:outline-2 focus:outline-blue-600 " +
     (erreur ? "border-red-600" : "border-slate-400");
 
   return (

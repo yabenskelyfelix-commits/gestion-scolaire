@@ -24,7 +24,8 @@ export default function Navigation() {
   }
 
   return (
-    <header className="bg-indigo-800 text-white">
+    // print:hidden : la barre de navigation (et le bouton Menu) n'apparaît pas à l'impression
+    <header className="bg-blue-800 text-white print:hidden">
       <nav
         aria-label="Navigation principale"
         className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3"
@@ -56,7 +57,7 @@ export default function Navigation() {
                 href={lien.href}
                 aria-current={actif ? "page" : undefined}
                 onClick={() => setMenuOuvert(false)}
-                className={`rounded-md px-3 py-2 hover:bg-indigo-700 ${actif ? "bg-indigo-950 font-semibold" : ""}`}
+                className={`rounded-md px-3 py-2 hover:bg-blue-700 ${actif ? "bg-blue-950 font-semibold" : ""}`}
               >
                 {lien.texte}
               </Link>
@@ -65,7 +66,7 @@ export default function Navigation() {
           <button
             type="button"
             onClick={seDeconnecter}
-            className="rounded-md bg-white px-3 py-2 font-semibold text-indigo-800 hover:bg-indigo-100 md:ml-2"
+            className="rounded-md bg-white px-3 py-2 font-semibold text-blue-800 hover:bg-blue-100 md:ml-2"
           >
             Se déconnecter
           </button>

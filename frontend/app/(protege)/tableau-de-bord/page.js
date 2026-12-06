@@ -34,10 +34,10 @@ export default function PageTableauDeBord() {
             <li key={carte.titre}>
               <Link
                 href={carte.lien}
-                className="block rounded-lg bg-white p-6 shadow hover:shadow-md focus:outline-2 focus:outline-indigo-600"
+                className="block rounded-lg bg-white p-6 shadow hover:shadow-md focus:outline-2 focus:outline-blue-600"
               >
                 <span className="block text-slate-700">{carte.titre}</span>
-                <span className="block text-4xl font-bold text-indigo-800">{carte.valeur}</span>
+                <span className="block text-4xl font-bold text-blue-800">{carte.valeur}</span>
               </Link>
             </li>
           ))}
