@@ -1,37 +1,13 @@
-# Collège Horizon — Système de gestion scolaire (LOG3550)
+# Collège Horizon — Application de gestion scolaire (LOG3550)
 
-Application web full-stack de gestion scolaire développée dans le cadre du cours **LOG3550**, composée d'une API REST **FastAPI** (avec **SQLAlchemy 2.0**, authentification **JWT**, et support **SQLite** en développement local ou **PostgreSQL**) et d'un frontend **Next.js** (**App Router** + **Tailwind CSS**).
+Application web full-stack de gestion scolaire développée dans le cadre du cours **LOG3550 — Conception et programmation de sites Web II** (DUT en TIC, ISTEAH — Automne 2026). Elle comprend une API REST **FastAPI** (SQLAlchemy 2.0, Pydantic v2, authentification JWT et hachage `bcrypt`) et un frontend **Next.js** (App Router et Tailwind CSS).
 
----
-
-## Table des matières
-
-1. [Description et fonctionnalités principales](#1-description-et-fonctionnalités-principales)
-2. [Membres de l'équipe](#2-membres-de-léquipe)
-3. [Architecture technique](#3-architecture-technique)
-4. [Prérequis système](#4-prérequis-système)
-5. [Installation et démarrage du backend (FastAPI)](#5-installation-et-démarrage-du-backend-fastapi)
-6. [Installation et démarrage du frontend (Next.js)](#6-installation-et-démarrage-du-frontend-nextjs)
-7. [Identifiants de l'administrateur de test](#7-identifiants-de-ladministrateur-de-test)
-8. [Exécution des tests](#8-exécution-des-tests)
-9. [Points d'attention et conventions](#9-points-dattention-et-conventions)
-10. [Structure générale du dépôt](#10-structure-générale-du-dépôt)
-11. [Workflow Git](#11-workflow-git)
+- **Dépôt GitHub :** https://github.com/yabenskelyfelix-commits/devoir3-log3550
+- **Application déployée (démo en ligne) :** https://frontend-gestion-scolaire-production.up.railway.app
 
 ---
 
-## 1. Description et fonctionnalités principales
-
-Ce projet permet de gérer les opérations académiques du **Collège Horizon** via une interface web reliée à une API REST :
-
-- **Authentification administrateur (JWT) :** connexion via `/auth/login`, stockage du jeton côté client et protection des routes d'administration (`/tableau-de-bord`, `/eleves`, `/notes`, etc.).
-- **Gestion des élèves (`/eleves` et `/eleves/[id]`) :** création, modification, suppression, recherche textuelle (`q`), filtrage par classe (`classe_id`) et consultation détaillée.
-- **Gestion des classes et matières :** chargement des classes pour le filtrage et l'affectation, et des matières (avec coefficients) pour la saisie des notes.
-- **Gestion des notes (`/notes`) :** création, modification, suppression, filtrage par élève (`eleve_id`) et validation des notes (de `0` à `100`).
-
----
-
-## 2. Membres de l'équipe
+## Membres de l'équipe
 
 - **Yabens-Kely Felix**
 - **Jackensly Charles**
@@ -39,114 +15,128 @@ Ce projet permet de gérer les opérations académiques du **Collège Horizon** 
 
 ---
 
-## 3. Architecture technique
+## Fonctionnalités principales
 
-| Couche | Technologies | Rôle |
-| :--- | :--- | :--- |
-| **Backend** | Python 3.10+, FastAPI, Uvicorn, SQLAlchemy 2.0, Pydantic | Endpoints REST, validation des données, authentification JWT, accès base de données |
-| **Base de données** | SQLite (`sqlite:///./dev.db`) par défaut en local ; PostgreSQL possible | Persistance des utilisateurs, classes, matières, élèves et notes |
-| **Frontend** | Next.js (App Router), React, Tailwind CSS | Interface utilisateur, formulaires, tableaux, appels API centralisés (`lib/api.js`) |
+- **Authentification administrateur (JWT) :** connexion via `POST /auth/login`, hachage des mots de passe avec `bcrypt`, protection de toutes les routes privées et déconnexion.
+- **Tableau de bord (`/tableau-de-bord`) :** affichage du nombre total d'élèves, de classes et de matières (`GET /stats`).
+- **Gestion des classes (`/classes`) :** ajout, affichage, modification et suppression d'une classe (`GET`, `POST`, `PUT`, `DELETE /classes`).
+- **Gestion des élèves (`/eleves`) :** ajout, affichage, modification et suppression d'un élève, recherche par nom ou matricule (`q`), filtrage par classe (`classe_id`) et pagination (`skip`, `limit`).
+- **Gestion des matières (`/matieres`) :** ajout, affichage, modification et suppression d'une matière et de son coefficient.
+- **Saisie et gestion des notes (`/notes`) :** enregistrement, modification et suppression d'une note sur 100 pour un élève et une matière, avec filtrage par élève (`eleve_id`).
+- **Relevé de notes (`/eleves/[id]`) :** affichage des notes par matière, calcul automatique de la moyenne générale pondérée par les coefficients (`GET /eleves/{id}/releve`) et mise en page optimisée pour l'impression.
 
 ---
 
-## 4. Prérequis système
+## Architecture technique
 
-- **Python** (`3.10+` recommandé) et `pip`
-- **Node.js** (`18+` / `20+` recommandé) et `npm`
+| Couche | Technologies | Rôle |
+| :--- | :--- | :--- |
+| **Backend** | Python 3.11+, FastAPI, Uvicorn, SQLAlchemy 2.0, Pydantic v2 | Endpoints REST, validation des données, sécurité JWT/`bcrypt`, accès base de données (`port 8000`) |
+| **Base de données** | SQLite (`sqlite:///./dev.db`) en local ; PostgreSQL en production | Persistance des tables `utilisateurs`, `classes`, `eleves`, `matieres` et `notes` |
+| **Frontend** | Next.js (App Router), React, Tailwind CSS | Interface responsive et accessible, formulaires validés, appels API via `lib/api.js` (`port 3000`) |
+
+---
+
+## Prérequis système
+
+- **Python** 3.11 ou supérieur et `pip`
+- **Node.js** 20 ou supérieur et `npm`
 - **Git**
 
 ---
 
-## 5. Installation et démarrage du backend (FastAPI)
+## Installation et démarrage en local
 
-Placez-vous dans le dossier `backend/` :
+### 1. Cloner le dépôt
+
+```bash
+git clone https://github.com/yabenskelyfelix-commits/devoir3-log3550.git
+cd devoir3-log3550
+```
+
+### 2. Démarrer le backend (FastAPI — port 8000)
+
+Dans un premier terminal :
 
 ```bash
 cd backend
-```
-
-### 5.1 Créer et activer l'environnement virtuel
-
-**Sous Linux / WSL / macOS :**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-**Sous Windows (PowerShell) :**
-
-```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
 ```
 
-### 5.2 Installer les dépendances Python
+Activez l'environnement virtuel :
+
+- **Sous Windows (PowerShell) :**
+  ```powershell
+  .venv\Scripts\Activate.ps1
+  ```
+- **Sous Linux / macOS / WSL :**
+  ```bash
+  source .venv/bin/activate
+  ```
+
+Installez les dépendances :
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5.3 Configurer les variables d'environnement (`backend/.env`)
-
-Créez un fichier `.env` dans le dossier `backend/` avec SQLite :
+Créez le fichier `backend/.env` (à partir de `backend/.env.example`) avec le contenu suivant :
 
 ```env
 DATABASE_URL=sqlite:///./dev.db
+SECRET_KEY=cle-secrete-locale-a-remplacer-en-production
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+ADMIN_EMAIL=admin@collegehorizon.edu
+ADMIN_PASSWORD=Admin123!
+CORS_ORIGINS=http://localhost:3000
 ```
 
-### 5.4 Lancer le serveur API sur le port `8000`
+Lancez le serveur FastAPI (les tables et le compte administrateur de test sont créés automatiquement au démarrage) :
 
 ```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
-- **API :** `http://localhost:8000`
-- **Documentation interactive (Swagger UI) :** `http://localhost:8000/docs`
+- **API :** http://localhost:8000
+- **Documentation interactive Swagger :** http://localhost:8000/docs
 
----
+### 3. Démarrer le frontend (Next.js — port 3000)
 
-## 6. Installation et démarrage du frontend (Next.js)
-
-Dans un second terminal, placez-vous dans le dossier frontend (adaptez selon l'organisation de votre dépôt, par exemple `cd frontend` ou restez à la racine) :
-
-### 6.1 Installer les dépendances Node.js
+Dans un second terminal, depuis la racine du dépôt :
 
 ```bash
+cd frontend
 npm install
 ```
 
-### 6.2 Configurer l'URL de l'API (`.env.local`)
-
-Créez un fichier `.env.local` dans le dossier frontend :
+Créez le fichier `frontend/.env.local` (à partir de `frontend/.env.example`) :
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
 
-### 6.3 Lancer le serveur de développement sur le port `3000`
+Lancez le serveur de développement Next.js :
 
 ```bash
 npm run dev
 ```
 
-- **Application web :** `http://localhost:3000`
-- **Page de connexion :** `http://localhost:3000/connexion`
+- **Application web :** http://localhost:3000
+- **Page de connexion :** http://localhost:3000/connexion
 
 ---
 
-## 7. Identifiants de l'administrateur de test
-
-Ouvrez `http://localhost:3000/connexion` et connectez-vous avec :
+## Identifiants de l'administrateur de test
 
 - **Courriel :** `admin@collegehorizon.edu`
-- **Mot de passe :** `Admin123!` *(à adapter selon votre base d'initialisation)*
+- **Mot de passe :** `Admin123!`
 
 ---
 
-## 8. Exécution des tests
+## Exécution des tests (Backend)
 
-Depuis `backend/` avec l'environnement virtuel activé :
+Dans le dossier `backend/` avec l'environnement virtuel activé :
 
 ```bash
 pytest
@@ -154,73 +144,43 @@ pytest
 
 ---
 
-## 9. Points d'attention et conventions
-
-- **Authentification (`POST /auth/login`) :** le corps JSON attendu par FastAPI utilise `email` et `password` (et non `mot_de_passe`) et renvoie `access_token` à transmettre dans l'en-tête `Authorization: Bearer <jeton>`.
-- **Réponses paginées :** certains endpoints renvoient un objet `{ "items": [], "total": 0, "skip": 0, "limit": 20 }`. Côté frontend, extrayez `donnees.items` lorsque `donnees` n'est pas déjà un tableau avant d'appeler `.map()`.
-- **Extensions navigateur :** certaines extensions injectant des attributs sur `<html>` en local peuvent déclencher un avertissement d'hydratation React ; désactivez l'extension concernée ou testez en navigation privée pour isoler les erreurs applicatives.
-
----
-
-## 10. Structure générale du dépôt
+## Structure du dépôt
 
 ```text
-.
+devoir3-log3550/
 ├── README.md
-|__ .gitignore
+├── .gitignore
 ├── backend/
-│   ├── .env                  # Variables d'environnement locales (non versionné) mais .env.example est versionnée.
-│   ├── dev.db                # Base SQLite locale générée au démarrage (non versionnée)
+│   ├── .env.example
 │   ├── requirements.txt
-|   |__ tests/
-|   |      |__ ...            # Fichiers de tests...
+│   ├── tests/
 │   └── app/
-|       |__ routers/          # 4 fichiers Python qui regroupent les routes de l'API FastAPI (__init__.py ; auth_router.py ; school_router.py ; grades_router.py )
-│       ├── main.py           # Point d'entrée FastAPI et configuration CORS
-│       ├── database.py       # Engine et SessionLocal SQLAlchemy 2.0
-│       └── ...               # Modèles, schémas, routeurs (auth, eleves, notes, etc.)
-└── frontend/                 # (ou racine Next.js selon l'organisation du dépôt)
-    ├── .env.local            # NEXT_PUBLIC_API_URL=http://localhost:8000 (non versionné)
+│       ├── main.py
+│       ├── database.py
+│       ├── models.py
+│       ├── schemas.py
+│       ├── auth.py
+│       └── routers/
+│           ├── __init__.py
+│           ├── auth_router.py
+│           ├── school_router.py
+│           └── grades_router.py
+└── frontend/
+    ├── .env.example
     ├── package.json
-    |__ package-lock.json
-    |__ CONTRAT_API.md
-    |__ eslint.config.mjs
-    |__ next.config.mjs
-    |__ jsconfig.json
+    ├── CONTRAT_API.md
     └── app/
         ├── layout.js
-        |__ favicon.ico 
-        |__ globals.css
+        ├── globals.css
         ├── page.js
         ├── connexion/
-        │   └── page.js
-        └── components/
-        |   ├── Boutons.js
-        |   ├── Champ.js
-        |   └── Message.js
-        |   └── Navigation.js
-        └── lib/
-        |   └── api.js
-        |   |__ useJeton.js
+        ├── components/
+        ├── lib/
         └── (protege)/
+            ├── layout.js
             ├── tableau-de-bord/
+            ├── classes/
             ├── eleves/
+            ├── matieres/
             └── notes/
-            └── matieres/
-            └── classes/
-            └── layout.js
-
-```
-
----
-
-## 11. Workflow Git
-
-Vérifiez vos fichiers (en laissant `.env`, `.env.local`, `*.db`, `.venv/` et `node_modules/` ignorés), puis validez et poussez :
-
-```bash
-git status
-git add .
-git commit -m "Docs et corrections locales FastAPI/SQLite/Next.js"
-git push
 ```
