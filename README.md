@@ -2,7 +2,7 @@
 
 Application web full-stack de gestion scolaire développée dans le cadre du cours **LOG3550 — Conception et programmation de sites Web II** (DUT en TIC, ISTEAH — Automne 2026). Elle comprend une API REST **FastAPI** (SQLAlchemy 2.0, Pydantic v2, authentification JWT et hachage `bcrypt`) et un frontend **Next.js** (App Router et Tailwind CSS).
 
-- **Dépôt GitHub :** https://github.com/yabenskelyfelix-commits/devoir3-log3550
+- **Dépôt GitHub :** https://github.com/yabenskelyfelix-commits/gestion-scolaire
 - **Application déployée (démo en ligne) :** https://frontend-gestion-scolaire-production.up.railway.app
 
 ---
